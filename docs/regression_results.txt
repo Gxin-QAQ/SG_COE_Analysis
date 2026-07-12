@@ -1,0 +1,154 @@
+======================================================================
+Singapore COE Premium–Quota Elasticity Analysis
+======================================================================
+
+Panel: 1,955 observations, 5 vehicle classes
+Period: 2010-01 to 2026-07
+Categories: Category A, Category B, Category C, Category D, Category E
+
+----------------------------------------------------------------------
+1. CORE MODELS: ln(COE premium) ~ ln(quota) + fixed effects
+----------------------------------------------------------------------
+
+M1_pooled_AB
+  N = 782
+  ln_quota = -0.2577*** (t=-12.71, p=0.0000)
+  R-squared = 0.9278
+
+M2_pooled_ABE
+  N = 1173
+  ln_quota = -0.1045*** (t=-3.66, p=0.0003)
+  R-squared = 0.9207
+
+M3_CatA_HAC
+  N = 391
+  ln_quota = -0.3048*** (t=-6.53, p=0.0000)
+  R-squared = 0.9455
+
+M4_CatB_HAC
+  N = 391
+  ln_quota = -0.4402*** (t=-4.72, p=0.0000)
+  R-squared = 0.9371
+
+M5_AB_with_controls
+  N = 756
+  ln_quota = -0.2673*** (t=-11.06, p=0.0000)
+  R-squared = 0.9236
+
+----------------------------------------------------------------------
+2. HETEROGENEITY BY CATEGORY (separate regressions, HAC SE)
+----------------------------------------------------------------------
+
+Category A
+  N = 391
+  ln_quota = -0.3048*** (t=-6.53, p=0.0000)
+  R-squared = 0.9455
+
+Category B
+  N = 391
+  ln_quota = -0.4402*** (t=-4.72, p=0.0000)
+  R-squared = 0.9371
+
+Category E
+  N = 391
+  ln_quota = -0.3932*** (t=-5.53, p=0.0000)
+  R-squared = 0.9409
+
+----------------------------------------------------------------------
+3. EVENT STUDY: 2020 supply disruption (Category A)
+----------------------------------------------------------------------
+event_2020 = -0.4647*** (t=-6.85, p=0.0000)
+event_2021 = -0.2457*** (t=-4.42, p=0.0000)
+ln_quota = -0.2467*** (t=-3.55, p=0.0004)
+R-squared = 0.1737
+
+----------------------------------------------------------------------
+4. EVENT STUDY: 2022-2024 tightening cycle (Category A)
+----------------------------------------------------------------------
+tight_2022 = 0.2748*** (t=3.77, p=0.0002)
+tight_2023 = 0.5249*** (t=8.76, p=0.0000)
+tight_2024 = 0.5681*** (t=8.52, p=0.0000)
+ln_quota = -0.1927*** (t=-2.82, p=0.0048)
+R-squared = 0.2894
+
+----------------------------------------------------------------------
+5. DIFFERENCE-IN-DIFFERENCES: May 2022 EV reclassification (A vs E)
+----------------------------------------------------------------------
+post_may2022 = 0.0164 (t=0.46, p=0.6421)
+treat_A = -0.0385 (t=-0.74, p=0.4600)
+post_may2022:treat_A = 0.0637** (t=2.17, p=0.0298)
+ln_quota = -0.2244*** (t=-5.22, p=0.0000)
+R-squared = 0.9651
+
+----------------------------------------------------------------------
+6. ROBUSTNESS CHECKS
+----------------------------------------------------------------------
+
+R1_drop_2020
+  N = 746
+  ln_quota = -0.2558*** (t=-11.89, p=0.0000)
+  R-squared = 0.9239
+
+R2_pre_2022_may
+  N = 580
+  ln_quota = -0.3101*** (t=-12.83, p=0.0000)
+  R-squared = 0.8648
+
+R3_winsorized
+  N = 782
+  ln_quota = -0.2367*** (t=-7.88, p=0.0000)
+  R-squared = 0.9307
+
+----------------------------------------------------------------------
+7. STRUCTURAL BREAK TESTS (pre/post quota elasticities)
+----------------------------------------------------------------------
+
+Category A | COVID-19 (Jan 2020)
+  Pre-break  ln_quota = -0.3572 (SE=0.0421)
+  Post-break ln_quota = -0.2285 (SE=0.0359)
+  Chow F = 1.57**, p = 0.0332
+
+Category A | EV reclassification (May 2022)
+  Pre-break  ln_quota = -0.3536 (SE=0.0375)
+  Post-break ln_quota = -0.3284 (SE=0.0401)
+  Chow F = 1.92***, p = 0.0037
+
+Category B | COVID-19 (Jan 2020)
+  Pre-break  ln_quota = -0.4542 (SE=0.0744)
+  Post-break ln_quota = -0.3429 (SE=0.0538)
+  Chow F = 0.66, p = 0.9132
+
+Category B | EV reclassification (May 2022)
+  Pre-break  ln_quota = -0.5018 (SE=0.0623)
+  Post-break ln_quota = -0.0779 (SE=0.0759)
+  Chow F = 0.57, p = 0.9636
+
+----------------------------------------------------------------------
+8. AFFORDABILITY (Category A COE / median monthly income)
+----------------------------------------------------------------------
+ year  mean_premium  mean_coe_months_income  mean_coe_share_income_pct
+ 2010  30404.750000               10.134917                1013.491667
+ 2011  48206.250000               14.837258                1483.725762
+ 2012  63898.041667               18.361506                1836.150623
+ 2013  74690.000000               20.159244                2015.924426
+ 2014  67675.333333               17.951017                1795.101680
+ 2015  60601.166667               15.345953                1534.595256
+ 2016  49586.750000               12.225530                1222.553008
+ 2017  45990.666667               10.867360                1086.735980
+ 2018  33037.583333                7.445928                 744.592818
+ 2019  29906.916667                6.554222                 655.422237
+ 2020  35403.611111                7.808472                 780.847179
+ 2021  47424.583333               10.133458                1013.345798
+ 2022  75808.958333               14.952457                1495.245726
+ 2023  94537.500000               18.190783                1819.078314
+ 2024  90494.666667               16.453576                1645.357576
+ 2025 102912.041667               17.820267                1782.026696
+ 2026 116409.692308                     NaN                        NaN
+
+======================================================================
+Interpretation
+======================================================================
+
+A negative and statistically significant ln_quota coefficient indicates that a smaller quota raises the COE premium. For Category A, the semi-elasticity is roughly -0.30: a 10% quota cut is associated with a 3% higher premium, holding year and month fixed effects constant.
+
+The 2022-2024 tightening cycle shows large, positive level shifts in premium beyond what quota alone explains, suggesting a strong supply compression effect during the post-pandemic recovery.
